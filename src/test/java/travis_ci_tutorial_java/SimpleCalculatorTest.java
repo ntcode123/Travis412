@@ -23,4 +23,29 @@ public class SimpleCalculatorTest {
 	    SimpleCalculator calculator = new SimpleCalculator();
 	    assertEquals(15, calculator.multiply(5, 3));
 	}
+	@Test
+	public void testDivide() {
+	    SimpleCalculator calculator = new SimpleCalculator();
+	    assertEquals(2, calculator.divide(6, 3));
+	}
+	@Test(expected = ArithmeticException.class)
+	public void testDivideByZero() {
+	    SimpleCalculator calculator = new SimpleCalculator();
+	    calculator.divide(5, 0);
+	}
+	@Test
+	public void testNegativeMinus() {
+	    SimpleCalculator calculator = new SimpleCalculator();
+	    assertEquals(-2, calculator.minus(3, 5));
+	}
+	@Test
+	public void testMultiplyByZero() {
+	    SimpleCalculator calculator = new SimpleCalculator();
+	    assertEquals(0, calculator.multiply(5, 0));
+	}
+	@Test
+	public void testNegativeDivide() {
+	    SimpleCalculator calculator = new SimpleCalculator();
+	    assertEquals(-2, calculator.divide(-6, 3));
+	}
 }
